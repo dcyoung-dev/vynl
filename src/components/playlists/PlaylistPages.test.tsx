@@ -10,8 +10,8 @@ const rotation = playlists[0];
 describe('PlaylistDetail', () => {
   it('renders without any account or store, albums in catalogue order', () => {
     render(<PlaylistDetail playlist={rotation} />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Album rotation' })).toBeInTheDocument();
-    expect(screen.getByText('Ten albums to put on, one after another.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Modern Ska' })).toBeInTheDocument();
+    expect(screen.getByText('A selection of modern ska albums to get you skanking.')).toBeInTheDocument();
     const items = within(screen.getByRole('list', { name: 'Albums' })).getAllByRole('listitem');
     expect(items).toHaveLength(10);
     expect(items[0]).toHaveTextContent("The Hand You've Been Dealt");
@@ -23,7 +23,7 @@ describe('PlaylistDetail', () => {
   it('links to the root player with only the playlist slug, and says browsing is not playback access', () => {
     render(<PlaylistDetail playlist={rotation} />);
     const action = screen.getByRole('link', { name: 'Play in Vynl' });
-    expect(action).toHaveAttribute('href', playlistSelectionPath('album-rotation'));
+    expect(action).toHaveAttribute('href', playlistSelectionPath('modern-ska'));
     expect(action.getAttribute('href')).not.toMatch(/token|code|position/i);
     expect(screen.getByText(/Premium account/)).toBeInTheDocument();
   });
@@ -40,7 +40,7 @@ describe('PlaylistCatalog', () => {
   it('links each playlist to its own page, including a second entry', () => {
     const second: Playlist = { slug: 'second', title: 'Second', description: 'More.', albums: rotation.albums.slice(0, 2) };
     render(<PlaylistCatalog playlists={[rotation, second]} />);
-    expect(screen.getByRole('link', { name: 'Album rotation' })).toHaveAttribute('href', playlistPath('album-rotation'));
+    expect(screen.getByRole('link', { name: 'Modern Ska' })).toHaveAttribute('href', playlistPath('modern-ska'));
     expect(screen.getByRole('link', { name: 'Second' })).toHaveAttribute('href', playlistPath('second'));
     expect(screen.getByText('2 albums')).toBeInTheDocument();
   });

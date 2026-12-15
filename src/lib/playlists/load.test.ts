@@ -7,7 +7,7 @@ import { loadPlaylistAlbums, PlaylistLoadError } from './load';
 
 vi.mock('../spotify/api', () => ({ getAlbum: vi.fn() }));
 
-const playlist = findPlaylist('album-rotation')!;
+const playlist = findPlaylist('modern-ska')!;
 
 function full(id: string, tracks = 2): Album {
   return {

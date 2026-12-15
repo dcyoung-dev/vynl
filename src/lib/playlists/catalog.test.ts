@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { findPlaylist, playlists, type Playlist } from './catalog';
 import { queueReducer, initialQueueState, type Album, type QueueState } from '../store/queue';
 
-const albumRotationIds = [
+const modernSkaIds = [
   '7jtE0xbYPrmEefrEqKWFha',
   '44ASESIE4S1Rw76k8AcRB5',
   '4r9l0IE5BCE7WUl2f9Jx7e',
@@ -16,13 +16,22 @@ const albumRotationIds = [
 ];
 
 describe('playlist catalogue', () => {
-  it('publishes the album rotation with its ten albums in order', () => {
-    const playlist = findPlaylist('album-rotation');
-    expect(playlist?.title).toBe('Album rotation');
-    expect(playlist?.description).toBe('Ten albums to put on, one after another.');
-    expect(playlist?.albums.map((a) => a.id)).toEqual(albumRotationIds);
+  it('publishes Modern Ska with its ten albums in order', () => {
+    const playlist = findPlaylist('modern-ska');
+    expect(playlist?.title).toBe('Modern Ska');
+    expect(playlist?.description).toBe('A selection of modern ska albums to get you skanking.');
+    expect(playlist?.albums.map((a) => a.id)).toEqual(modernSkaIds);
     expect(playlist?.albums[0]).toMatchObject({ name: "The Hand You've Been Dealt", artists: ["Joker's Republic"] });
     expect(playlist?.albums[1].name).toBe('Moonflower');
+  });
+
+  it('publishes the 50 best punk and emo albums of 2026 without duplicates', () => {
+    const playlist = findPlaylist('best-punk-emo-2026');
+    expect(playlist?.title).toBe('50 Best Punk & Emo Albums of 2026');
+    expect(playlist?.albums).toHaveLength(50);
+    expect(new Set(playlist?.albums.map((a) => a.id)).size).toBe(50);
+    expect(playlist?.albums[0]).toMatchObject({ name: 'Logbook', artists: ['Crash Of Rhinos'] });
+    expect(playlist?.albums[49].name).toBe('All The Cages Holding Us Will One Day Turn To Dust');
   });
 
   it('uses unique, URL-safe slugs', () => {
@@ -43,7 +52,7 @@ describe('playlist catalogue', () => {
   });
 
   it('finds known slugs and never falls back for unknown ones', () => {
-    expect(findPlaylist('album-rotation')).toBe(playlists[0]);
+    expect(findPlaylist('modern-ska')).toBe(playlists[0]);
     expect(findPlaylist('nope')).toBeUndefined();
     expect(findPlaylist('')).toBeUndefined();
     expect(findPlaylist(null)).toBeUndefined();

@@ -70,8 +70,8 @@ describe('playlist selection through sign-in', () => {
 
   it('stores only a known slug in the pending transaction', async () => {
     vi.spyOn(window.location, 'assign').mockImplementation(() => {});
-    await startSignIn({ playlist: 'album-rotation' });
-    expect(storedAuth().pkce.playlist).toBe('album-rotation');
+    await startSignIn({ playlist: 'modern-ska' });
+    expect(storedAuth().pkce.playlist).toBe('modern-ska');
     await startSignIn({ playlist: 'https://evil.example/' });
     expect(storedAuth().pkce).not.toHaveProperty('playlist');
     await startSignIn();
@@ -80,16 +80,16 @@ describe('playlist selection through sign-in', () => {
 
   it('returns the selection after a successful exchange, to every caller, and keeps it out of storage', async () => {
     vi.spyOn(window.location, 'assign').mockImplementation(() => {});
-    await startSignIn({ playlist: 'album-rotation' });
+    await startSignIn({ playlist: 'modern-ska' });
     const { state } = storedAuth().pkce;
     stubTokenEndpoint([tokenResponse(), tokenResponse()]);
     const url = callback('code-sel-1', state);
 
     const results = await Promise.all([completeSignIn(url), completeSignIn(url)]);
 
-    expect(results).toEqual([{ playlist: 'album-rotation' }, { playlist: 'album-rotation' }]);
-    expect(await completeSignIn(url)).toEqual({ playlist: 'album-rotation' });
-    expect(JSON.stringify(storedAuth())).not.toContain('album-rotation');
+    expect(results).toEqual([{ playlist: 'modern-ska' }, { playlist: 'modern-ska' }]);
+    expect(await completeSignIn(url)).toEqual({ playlist: 'modern-ska' });
+    expect(JSON.stringify(storedAuth())).not.toContain('modern-ska');
   });
 
   it('returns no selection for a normal sign-in or a tampered slug', async () => {
@@ -105,14 +105,14 @@ describe('playlist selection through sign-in', () => {
   });
 
   it('gives no selection on state mismatch, provider denial or token failure, and keeps no pending selection', async () => {
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ pkce: { state: 's', verifier: 'v', playlist: 'album-rotation' } }));
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({ pkce: { state: 's', verifier: 'v', playlist: 'modern-ska' } }));
     stubTokenEndpoint([]);
     await expect(completeSignIn(callback('code-sel-4', 'other'))).rejects.toThrow();
     await expect(completeSignIn(new URL('http://localhost:3000/vynl/callback/?error=access_denied&state=s'))).rejects.toThrow();
 
     stubTokenEndpoint([{ status: 400, body: { error: 'invalid_grant' } }]);
     await expect(completeSignIn(callback('code-sel-5', 's'))).rejects.toThrow();
-    expect(JSON.stringify(storedAuth())).not.toContain('album-rotation');
+    expect(JSON.stringify(storedAuth())).not.toContain('modern-ska');
   });
 });
 
