@@ -30,7 +30,7 @@ describe('redirectUri', () => {
 describe('playlist paths', () => {
   it('builds catalogue and detail paths under the base', () => {
     expect(playlistsPath()).toBe('/vynl/playlists/');
-    expect(playlistPath('album-rotation')).toBe('/vynl/playlists/album-rotation/');
+    expect(playlistPath('modern-ska')).toBe('/vynl/playlists/modern-ska/');
   });
 
   it('honours other bases, with or without a trailing slash', () => {
@@ -40,7 +40,7 @@ describe('playlist paths', () => {
   });
 
   it('builds a selection link to the root player carrying only the slug', () => {
-    expect(playlistSelectionPath('album-rotation')).toBe('/vynl/?playlist=album-rotation');
+    expect(playlistSelectionPath('modern-ska')).toBe('/vynl/?playlist=modern-ska');
     expect(playlistSelectionPath('a b', '/')).toBe('/?playlist=a%20b');
   });
 });

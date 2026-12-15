@@ -8,7 +8,7 @@ import PlaylistStart, { type PlaylistStartProps } from './PlaylistStart';
 
 vi.mock('../../lib/spotify/api', () => ({ getAlbum: vi.fn() }));
 
-const playlist = findPlaylist('album-rotation')!;
+const playlist = findPlaylist('modern-ska')!;
 
 function full(id: string): Album {
   return {

@@ -376,8 +376,8 @@ describe('sign-out and forgetting', () => {
 });
 
 describe('a selected playlist', () => {
-  const playlist = findPlaylist('album-rotation')!;
-  const select = (query = '?playlist=album-rotation') => window.history.replaceState(null, '', `/vynl/${query}`);
+  const playlist = findPlaylist('modern-ska')!;
+  const select = (query = '?playlist=modern-ska') => window.history.replaceState(null, '', `/vynl/${query}`);
 
   beforeEach(() => {
     vi.mocked(getAlbum).mockImplementation((id) =>
@@ -392,7 +392,7 @@ describe('a selected playlist', () => {
 
     expect(screen.getByRole('region', { name: 'Selected playlist' })).toHaveTextContent(playlist.title);
     fireEvent.click(screen.getAllByRole('button', { name: 'Sign in with Spotify' })[0]);
-    expect(startSignIn).toHaveBeenCalledWith({ playlist: 'album-rotation' });
+    expect(startSignIn).toHaveBeenCalledWith({ playlist: 'modern-ska' });
     expect(getAlbum).not.toHaveBeenCalled();
   });
 
@@ -452,7 +452,7 @@ describe('a selected playlist', () => {
     expect(controller.startSelection).not.toHaveBeenCalled();
     expect(loadState('alice').current?.id).toBe('blue');
     expect(loadState('alice').queue.map((a) => a.id)).toEqual(['kind']);
-    expect(window.location.search).toBe('?playlist=album-rotation');
+    expect(window.location.search).toBe('?playlist=modern-ska');
 
     fireEvent.click(screen.getByRole('button', { name: 'Start playlist' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Replace and start' }));

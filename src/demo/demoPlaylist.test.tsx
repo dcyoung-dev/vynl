@@ -35,11 +35,11 @@ describe('a playlist in the demo', () => {
   });
 
   it('keeps the playlist in the address, asks before replacing the seeded record, then plays the first album', async () => {
-    window.history.replaceState(null, '', '/vynl/?playlist=album-rotation');
+    window.history.replaceState(null, '', '/vynl/?playlist=modern-ska');
     render(<Root />);
 
     expect(await screen.findByRole('heading', { name: playlist.title }, { timeout: 5000 })).toBeInTheDocument();
-    expect(window.location.search).toBe('?playlist=album-rotation');
+    expect(window.location.search).toBe('?playlist=modern-ska');
 
     const start = await screen.findByRole('button', { name: 'Start playlist' }, { timeout: 5000 });
     await waitFor(() => expect(start).toBeEnabled(), { timeout: 5000 });

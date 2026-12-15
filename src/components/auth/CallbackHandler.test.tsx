@@ -57,20 +57,20 @@ describe('CallbackHandler', () => {
   it('returns to the root with the selected playlist after a successful sign-in', async () => {
     localStorage.setItem(
       AUTH_STORAGE_KEY,
-      JSON.stringify({ pkce: { state: 'sel', verifier: 'verifier-1', playlist: 'album-rotation' } }),
+      JSON.stringify({ pkce: { state: 'sel', verifier: 'verifier-1', playlist: 'modern-ska' } }),
     );
     history.replaceState(null, '', '/vynl/callback/?code=cb-code-3&state=sel');
     stubTokenEndpoint([tokenResponse()]);
 
     render(<CallbackHandler />);
 
-    await waitFor(() => expect(replace).toHaveBeenCalledWith('/vynl/?playlist=album-rotation'));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith('/vynl/?playlist=modern-ska'));
   });
 
   it('does not select a playlist when the exchange fails', async () => {
     localStorage.setItem(
       AUTH_STORAGE_KEY,
-      JSON.stringify({ pkce: { state: 'sel', verifier: 'verifier-1', playlist: 'album-rotation' } }),
+      JSON.stringify({ pkce: { state: 'sel', verifier: 'verifier-1', playlist: 'modern-ska' } }),
     );
     history.replaceState(null, '', '/vynl/callback/?error=access_denied&state=sel');
     stubTokenEndpoint([]);
